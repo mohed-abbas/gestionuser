@@ -1,0 +1,107 @@
+{{!
+    CSV Preview Template for INPI User Management System
+    
+    This template displays preview data from CSV uploads.
+}}
+
+<div class="container-fluid mt-3">
+    <div class="card">
+        <div class="card-header">
+            <h4><i class="fa fa-eye"></i> {{#str}}csv_preview_title, local_gestionuser{{/str}}</h4>
+            {{#processed_count}}
+            <p class="mb-0">{{#str}}processed_count, local_gestionuser, {{processed_count}}{{/str}}</p>
+            {{/processed_count}}
+        </div>
+        
+        <div class="card-body">
+            {{#has_data}}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>{{#str}}row_number, local_gestionuser{{/str}}</th>
+                            <th>{{#str}}csv_civilite, local_gestionuser{{/str}}</th>
+                            <th>{{#str}}csv_firstname, local_gestionuser{{/str}}</th>
+                            <th>{{#str}}csv_lastname, local_gestionuser{{/str}}</th>
+                            <th>{{#str}}csv_email, local_gestionuser{{/str}}</th>
+                            <th>{{#str}}csv_fonction, local_gestionuser{{/str}}</th>
+                            <th>{{#str}}csv_telephone, local_gestionuser{{/str}}</th>
+                            <th>{{#str}}status, core{{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#preview_data}}
+                        <tr class="{{#has_errors}}table-danger{{/has_errors}}{{#has_warnings}}table-warning{{/has_warnings}}{{^has_errors}}{{^has_warnings}}table-success{{/has_warnings}}{{/has_errors}}">
+                            <td>{{row_number}}</td>
+                            <td>{{civilite}}</td>
+                            <td>{{firstname}}</td>
+                            <td>{{lastname}}</td>
+                            <td>{{email}}</td>
+                            <td>{{fonction}}</td>
+                            <td>{{telephone}}</td>
+                            <td>
+                                {{#has_errors}}
+                                <span class="badge bg-danger">{{#str}}errors, core{{/str}}</span>
+                                <ul class="list-unstyled mt-1">
+                                    {{#errors}}
+                                    <li><small class="text-danger">{{.}}</small></li>
+                                    {{/errors}}
+                                </ul>
+                                {{/has_errors}}
+                                
+                                {{#has_warnings}}
+                                <span class="badge bg-warning">{{#str}}warnings, core{{/str}}</span>
+                                <ul class="list-unstyled mt-1">
+                                    {{#warnings}}
+                                    <li><small class="text-warning">{{.}}</small></li>
+                                    {{/warnings}}
+                                </ul>
+                                {{/has_warnings}}
+                                
+                                {{^has_errors}}{{^has_warnings}}
+                                <span class="badge bg-success">{{#str}}valid, local_gestionuser{{/str}}</span>
+                                {{/has_warnings}}{{/has_errors}}
+                            </td>
+                        </tr>
+                        {{/preview_data}}
+                    </tbody>
+                </table>
+            </div>
+            
+            {{#file_saved}}
+            <div class="alert alert-success mt-3">
+                <i class="fa fa-check-circle"></i>
+                {{#str}}csv_file_saved, local_gestionuser{{/str}}
+                <div class="mt-2">
+                    <a href="?action=process&confirm=1" class="btn btn-success">
+                        <i class="fa fa-play"></i> {{#str}}process_csv, local_gestionuser{{/str}}
+                    </a>
+                    <a href="?" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> {{#str}}back, core{{/str}}
+                    </a>
+                </div>
+            </div>
+            {{/file_saved}}
+            
+            {{^file_saved}}
+            <div class="alert alert-info mt-3">
+                <i class="fa fa-info-circle"></i>
+                {{#str}}preview_mode_notice, local_gestionuser{{/str}}
+                <div class="mt-2">
+                    <a href="?" class="btn btn-primary">
+                        <i class="fa fa-arrow-left"></i> {{#str}}back_to_upload, local_gestionuser{{/str}}
+                    </a>
+                </div>
+            </div>
+            {{/file_saved}}
+            {{/has_data}}
+            
+            {{^has_data}}
+            <div class="alert alert-warning">
+                <i class="fa fa-exclamation-triangle"></i>
+                {{#str}}no_valid_data, local_gestionuser{{/str}}
+            </div>
+            {{/has_data}}
+        </div>
+    </div>
+</div>

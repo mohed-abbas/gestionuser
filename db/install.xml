@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/gestionuser/db" VERSION="20240905" COMMENT="XMLDB file for Moodle local/gestionuser"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_gestionuser_field_config" COMMENT="Configuration settings for custom profile fields in user management">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="fieldid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Foreign key to user_info_field.id"/>
+        <FIELD NAME="visible" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Show field in user_form.php (0=hidden, 1=visible)"/>
+        <FIELD NAME="auto_populate" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Pre-fill field with user/default data (0=no, 1=yes)"/>
+        <FIELD NAME="required" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Plugin-level required override (0=optional, 1=required)"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Timestamp when record was last modified"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="fieldid_fk" TYPE="foreign" FIELDS="fieldid" REFTABLE="user_info_field" REFFIELDS="id"/>
+        <KEY NAME="fieldid_unique" TYPE="unique" FIELDS="fieldid"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="visible_idx" UNIQUE="false" FIELDS="visible" COMMENT="Index for quick lookup of visible fields"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

@@ -1,0 +1,676 @@
+/**
+ * Styles for local_gestionuser plugin
+ *
+ * @package    local_gestionuser
+ * @copyright  2024 INPI
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/* Main plugin container */
+.local-gestionuser-container {
+    margin-top: 20px;
+}
+
+/* Navigation tabs */
+.local-gestionuser-tabs {
+    margin-bottom: 20px;
+}
+
+.local-gestionuser-tabs .nav-link {
+    color: #0066cc;
+    font-weight: 500;
+}
+
+.local-gestionuser-tabs .nav-link.active {
+    background-color: #0066cc;
+    border-color: #0066cc;
+}
+
+/* User cards */
+.user-card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.user-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Form enhancements */
+.local-gestionuser-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.local-gestionuser-form .required label::after {
+    content: " *";
+    color: #dc3545;
+}
+
+/* Table styling */
+.local-gestionuser-table {
+    font-size: 0.9rem;
+}
+
+.local-gestionuser-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-top: none;
+}
+
+.local-gestionuser-table td {
+    vertical-align: middle;
+}
+
+/* Buttons */
+.btn-local-primary {
+    background-color: #0066cc;
+    border-color: #0066cc;
+    color: white;
+}
+
+.btn-local-primary:hover {
+    background-color: #0052a3;
+    border-color: #0052a3;
+    color: white;
+}
+
+/* Status badges */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .local-gestionuser-container {
+        margin-top: 10px;
+    }
+    
+    .local-gestionuser-table {
+        font-size: 0.8rem;
+    }
+    
+    .btn-sm {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* Loading state */
+.loading-overlay {
+    position: relative;
+}
+
+.loading-overlay::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+}
+
+.loading-overlay::after {
+    content: "Loading...";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 11;
+    font-weight: bold;
+    color: #0066cc;
+}
+
+/* Error states */
+.error-message {
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid #dc3545;
+    border-radius: 0.25rem;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Success states */
+.success-message {
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid #28a745;
+    border-radius: 0.25rem;
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.user-form-container .card {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+.user-form-container .card-header {
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+.user-form-container .moodle-form-container {
+    /* Ensure Moodle form styles are preserved */
+}
+
+.user-form-container .form-group label {
+    font-weight: 600;
+    color: #333;
+}
+
+.user-form-container .required::after {
+    content: " *";
+    color: #d32f2f;
+}
+
+.user-form-container .help-icon {
+    margin-left: 5px;
+    color: #007bff;
+    cursor: help;
+}
+
+.establishment-context {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-left: 4px solid #007bff;
+    margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .user-form-container {
+        margin-top: 20px !important;
+    }
+    
+    .user-form-container .card-body {
+        padding: 15px;
+    }
+}
+
+/* ===== PHASE 3: ENHANCED ADMIN INTERFACE STYLES ===== */
+
+/* Main container with proper spacing */
+.form-container {
+    padding-bottom: 3rem; /* Prevent footer overlap */
+    min-height: 100vh;
+}
+
+/* Footer positioning fix */
+#page-footer {
+    margin-top: 3rem;
+    clear: both;
+}
+
+/* Field configuration cards with enhanced spacing */
+.field-config-card {
+    background: #fff;
+    border: 1px solid #e3f2fd !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    margin-bottom: 2rem !important; /* Generous spacing between cards */
+    overflow: hidden;
+}
+
+.field-config-card:hover {
+    border-color: #2196f3 !important;
+    box-shadow: 0 4px 16px rgba(33, 150, 243, 0.15);
+    transform: translateY(-2px);
+}
+
+.field-config-card .card-body {
+    padding: 2rem !important; /* Generous internal padding */
+}
+
+/* Field configuration row spacing */
+.field-config-row {
+    margin-bottom: 0;
+    align-items: center;
+}
+
+/* Field information section */
+.field-info-section {
+    padding-right: 2rem;
+}
+
+.field-icon {
+    flex-shrink: 0;
+}
+
+.field-details h6 {
+    color: #1976d2;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.field-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.field-meta .badge {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+}
+
+/* Configuration options with enhanced spacing */
+.configuration-options {
+    padding: 0 1rem;
+}
+
+.config-option-wrapper {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef !important;
+    border-radius: 8px;
+    padding: 1.25rem !important; /* Increased padding */
+    margin: 0.5rem; /* Space between option boxes */
+    transition: all 0.3s ease;
+    min-height: 120px; /* Consistent height */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.config-option-wrapper:hover {
+    border-color: #dee2e6 !important;
+    background: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.config-option-icon {
+    margin-bottom: 0.75rem !important;
+}
+
+.config-option-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.75rem !important;
+    text-align: center;
+}
+
+/* Form controls with enhanced styling */
+.form-check-input {
+    width: 1.5em;
+    height: 1.5em;
+    border: 2px solid #6c757d;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.form-check-input:focus {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Status indicator section */
+.status-section {
+    padding-left: 2rem;
+}
+
+.status-indicator-wrapper {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef !important;
+    border-radius: 8px;
+    padding: 1.25rem !important;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.status-indicator {
+    margin-bottom: 0.75rem !important;
+    transition: all 0.3s ease;
+}
+
+.status-text {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Bulk actions with better spacing */
+.card.mb-3 {
+    margin-bottom: 2rem !important; /* More space after bulk actions */
+}
+
+.bulk-actions-card .card-body {
+    padding: 1.5rem !important;
+}
+
+.bulk-action-btn {
+    margin: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.bulk-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Category headers with improved spacing */
+.mform fieldset {
+    margin-bottom: 2rem !important;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0;
+    background: #fff;
+}
+
+.mform fieldset legend {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: none;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 8px 8px 0 0;
+    color: #495057;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 1rem 1.5rem;
+    width: 100%;
+}
+
+.mform fieldset .fcontainer {
+    padding: 1.5rem;
+}
+
+/* Statistics display with better spacing */
+.alert.alert-light {
+    margin: 1.5rem 0 !important;
+    padding: 1.25rem !important;
+    border-radius: 8px;
+}
+
+.stats-number {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #1976d2;
+    line-height: 1.2;
+}
+
+.stats-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 0.5rem;
+}
+
+/* Form actions with proper spacing */
+.form-actions-container {
+    margin-top: 3rem;
+    padding: 2rem 0;
+    border-top: 2px solid #e9ecef;
+    background: #f8f9fa;
+}
+
+/* Enhanced button styling */
+.btn-group .btn {
+    transition: all 0.3s ease;
+}
+
+.btn-group .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.toggle-btn.btn-success {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+}
+
+/* Field type indicators with better styling */
+.field-type-badge {
+    background: #e9ecef;
+    color: #495057;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.field-type-text { background: #d4edda; color: #155724; }
+.field-type-textarea { background: #d1ecf1; color: #0c5460; }
+.field-type-menu { background: #f8d7da; color: #721c24; }
+.field-type-checkbox { background: #fff3cd; color: #856404; }
+.field-type-datetime { background: #e2e3f1; color: #383d41; }
+
+/* Animation enhancements */
+@keyframes cardPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.field-config-card.changing {
+    animation: cardPulse 0.4s ease-in-out;
+}
+
+/* Config table header spacing */
+.config-table-header {
+    background: #f1f3f4;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #dadce0;
+}
+
+/* Enhanced responsive design for mobile */
+@media (max-width: 992px) {
+    .field-info-section {
+        padding-right: 0;
+        margin-bottom: 1.5rem;
+    }
+    
+    .configuration-options {
+        padding: 0;
+        margin-bottom: 1.5rem;
+    }
+    
+    .status-section {
+        padding-left: 0;
+    }
+    
+    .field-config-card .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .field-config-row {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    
+    .field-config-row > div {
+        width: 100% !important;
+        margin-bottom: 1rem;
+    }
+    
+    .configuration-options .row {
+        margin: 0;
+    }
+    
+    .configuration-options .row > .col-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 1rem;
+    }
+    
+    .config-option-wrapper {
+        margin: 0.25rem 0;
+        min-height: 80px;
+    }
+    
+    .field-config-card .card-body {
+        padding: 1rem !important;
+    }
+    
+    .config-table-header {
+        display: none; /* Hide on mobile */
+    }
+    
+    /* Add mobile guide text */
+    .field-config-card:first-of-type::before {
+        content: "👆 Tap cards to configure field settings";
+        display: block;
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 0.75rem;
+        margin: -1rem -1rem 1rem -1rem;
+        border-radius: 8px 8px 0 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-align: center;
+    }
+    
+    .bulk-action-btn {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+    
+    .stats-row .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 1rem;
+    }
+}
+    
+    .field-config-card .card-body {
+        padding: 1.5rem !important;
+    }
+    
+    .field-config-card .row {
+        --bs-gutter-x: 1rem;
+    }
+    
+    .config-table-header {
+        display: none;
+    }
+    
+    .form-check-container,
+    .field-status-container {
+        margin-bottom: 1rem;
+        min-height: 60px;
+    }
+    
+    .stats-row .row {
+        --bs-gutter-y: 1rem;
+    }
+    
+    .stats-item {
+        margin-bottom: 1rem;
+    }
+    
+    .bulk-action-btn {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+    
+    .mform fieldset legend {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+        margin: 0 0.5rem 1rem 0.5rem;
+    }
+    
+    .mform fieldset .fcontainer {
+        padding: 1rem;
+    }
+}
+
+/* Additional spacing and layout fixes */
+.mform {
+    margin-bottom: 3rem;
+}
+
+.mform .fitem {
+    margin-bottom: 0;
+}
+
+.mform .fitem .fitemtitle {
+    display: none; /* Hide default form item titles since we're using custom layout */
+}
+
+.mform .fitem .felement {
+    margin-left: 0;
+}
+
+/* Hide default Moodle form elements that are repositioned by JavaScript */
+input[name*="visible_"],
+input[name*="auto_populate_"],
+input[name*="required_"] {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+/* Show them when they're properly positioned */
+.form-check-container input[name*="visible_"],
+.form-check-container input[name*="auto_populate_"],
+.form-check-container input[name*="required_"] {
+    position: static;
+    left: auto;
+    opacity: 1;
+}
+
+/* Ensure proper footer spacing */
+body {
+    padding-bottom: 3rem;
+}
+
+#page-footer {
+    margin-top: 3rem;
+    clear: both;
+}
+
+/* Moodle field visibility warnings */
+.field-config-card .alert-warning.alert-sm {
+    border-radius: 6px;
+    font-size: 0.875rem;
+    border-left: 4px solid #ffc107;
+    background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
+}
+
+.field-config-card .alert-warning.alert-sm a {
+    color: #856404;
+    text-decoration: underline;
+}
+
+.field-config-card .alert-warning.alert-sm a:hover {
+    color: #533d03;
+}
+
+/* Enhanced checkbox styling for better visibility - SCOPED to field config cards only */
+.field-config-card .form-check-input-lg {
+    width: 1.75em !important;
+    height: 1.75em !important;
+    border-radius: 0.375rem;
+    border: 2px solid #dee2e6;
+    background-size: 1.25em;
+}
+
+.field-config-card .form-check-input-lg:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.field-config-card .form-check-input-lg:focus {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}

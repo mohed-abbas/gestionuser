@@ -1,0 +1,54 @@
+{{!
+    CSV Upload Template for INPI User Management System
+    
+    This template displays the CSV upload form with instructions.
+}}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fa fa-upload"></i> {{#str}}csv_upload_title, local_gestionuser{{/str}}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fa fa-info-circle"></i>
+                        <strong>{{#str}}instructions, core{{/str}}:</strong>
+                        <p>{{instructions}}</p>
+                    </div>
+                    
+                    {{{form_html}}}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fa fa-download"></i> {{#str}}template_download, local_gestionuser{{/str}}</h5>
+                </div>
+                <div class="card-body">
+                    <p>{{#str}}template_download_help, local_gestionuser{{/str}}</p>
+                    <a href="{{template_download_url}}" class="btn btn-outline-primary">
+                        <i class="fa fa-download"></i> {{#str}}download_template, local_gestionuser{{/str}}
+                    </a>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5><i class="fa fa-info"></i> {{#str}}upload_requirements, local_gestionuser{{/str}}</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><i class="fa fa-check text-success"></i> {{#str}}csv_format_only, local_gestionuser{{/str}}</li>
+                        <li><i class="fa fa-check text-success"></i> {{#str}}max_file_size, local_gestionuser{{/str}}: 10MB</li>
+                        <li><i class="fa fa-check text-success"></i> {{#str}}semicolon_separator, local_gestionuser{{/str}}</li>
+                        <li><i class="fa fa-check text-success"></i> {{#str}}utf8_encoding, local_gestionuser{{/str}}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

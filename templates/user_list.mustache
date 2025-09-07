@@ -1,0 +1,244 @@
+{{!
+    User List Template for INPI User Management System
+    
+    This template displays the list of users in a clean, structured format.
+    It separates presentation logic from PHP code for better maintainability.
+}}
+
+{{#success_message}}
+<div class="alert alert-success mt-2">{{success_message}}</div>
+{{/success_message}}
+
+{{#error_message}}
+<div class="alert alert-danger mt-2">{{error_message}}</div>
+{{/error_message}}
+
+<div class="mb-3">
+    <ul class="nav nav-tabs">
+        {{#tabs}}
+        <li class="nav-item">
+            <a class="nav-link{{#active}} active{{/active}}" href="{{url}}">{{name}}</a>
+        </li>
+        {{/tabs}}
+    </ul>
+</div>
+
+{{#can_manage}}
+<div class="mb-3">
+    <a href="{{add_user_url}}" class="btn btn-primary">
+        <i class="fa fa-plus"></i> {{#str}}add_user, local_gestionuser{{/str}}
+    </a>
+</div>
+{{/can_manage}}
+
+<div class="container-fluid">
+    {{#user_count}}
+    <div class="mb-3">
+        <h3>{{#str}}user_count, local_gestionuser, {{user_count}}{{/str}}</h3>
+        {{#current_user}}
+        <p class="text-muted">
+            {{#str}}current_user_info, local_gestionuser{{/str}}
+            <strong>{{firstname}} {{lastname}}</strong>
+        </p>
+        {{/current_user}}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:8%">{{#str}}csv_civilite, local_gestionuser{{/str}}</th>
+                    <th style="width:15%">{{#str}}csv_firstname, local_gestionuser{{/str}}</th>
+                    <th style="width:15%">{{#str}}csv_lastname, local_gestionuser{{/str}}</th>
+                    <th style="width:20%">{{#str}}csv_email, local_gestionuser{{/str}}</th>
+                    <th style="width:15%">{{#str}}csv_fonction, local_gestionuser{{/str}}</th>
+                    <th style="width:12%">{{#str}}csv_telephone, local_gestionuser{{/str}}</th>
+                    <th style="width:20%">{{#str}}csv_nom_etab, local_gestionuser{{/str}}</th>
+                    <th>{{#str}}actions, core{{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#users}}
+                <tr>
+                    <td>{{civilite}}</td>
+                    <td>{{firstname}}</td>
+                    <td>{{lastname}}</td>
+                    <td>{{email}}</td>
+                    <td>{{fonction}}</td>
+                    <td>{{telephone}}</td>
+                    <td>
+                        {{#establishment_names}}
+                        <div class="establishment-item {{class}}">
+                            {{name}}
+                        </div>
+                        {{/establishment_names}}
+                    </td>
+                    <td>
+                        {{#can_edit}}
+                        <a href="?action=edit&username={{username}}" 
+                           class="btn btn-outline-primary me-1"
+                           title="{{#str}}modify_user, local_gestionuser{{/str}}">
+                            <i class="fa fa-edit"></i>
+                        </a>
+                        {{/can_edit}}
+                        
+                        {{#can_delete}}
+                        <a href="?action=del&username={{username}}" 
+                           class="btn btn-outline-danger confirm-delete"
+                           title="{{#str}}delete_user, local_gestionuser{{/str}}"
+                           data-username="{{username}}">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                        {{/can_delete}}
+                        
+                        {{#rh_inv_user}}
+                        <span class="badge bg-info">
+                            {{#str}}opco_user_warning, local_gestionuser{{/str}}
+                        </span>
+                        {{/rh_inv_user}}
+                    </td>
+                </tr>
+                {{/users}}
+            </tbody>
+        </table>
+    </div>
+
+    {{#pagination}}
+    <div class="mt-4">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="pagination-info">
+                    {{#str}}showing_entries, local_gestionuser, {"start": {{start_item}}, "end": {{end_item}}, "total": {{total_items}}}{{/str}}
+                </p>
+            </div>
+            <div class="col-md-6">
+                <nav aria-label="{{#str}}pagination_navigation, local_gestionuser{{/str}}">
+                    <ul class="pagination justify-content-end">
+                        {{#has_previous}}
+                        <li class="page-item">
+                            <a class="page-link" href="{{first_url}}" aria-label="{{#str}}first_page, local_gestionuser{{/str}}">
+                                <span aria-hidden="true">&laquo;&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="{{previous_url}}" aria-label="{{#str}}previous_page, local_gestionuser{{/str}}">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                        {{/has_previous}}
+                        {{^has_previous}}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;&laquo;</span>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                        {{/has_previous}}
+
+                        {{#show_first}}
+                        <li class="page-item">
+                            <a class="page-link" href="{{first_url}}">1</a>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                        {{/show_first}}
+
+                        {{#pages}}
+                        <li class="page-item{{#current}} active{{/current}}">
+                            {{#current}}
+                            <span class="page-link">{{page}}</span>
+                            {{/current}}
+                            {{^current}}
+                            <a class="page-link" href="{{url}}">{{page}}</a>
+                            {{/current}}
+                        </li>
+                        {{/pages}}
+
+                        {{#show_last}}
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="{{last_url}}">{{total_pages}}</a>
+                        </li>
+                        {{/show_last}}
+
+                        {{#has_next}}
+                        <li class="page-item">
+                            <a class="page-link" href="{{next_url}}" aria-label="{{#str}}next_page, local_gestionuser{{/str}}">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="{{last_url}}" aria-label="{{#str}}last_page, local_gestionuser{{/str}}">
+                                <span aria-hidden="true">&raquo;&raquo;</span>
+                            </a>
+                        </li>
+                        {{/has_next}}
+                        {{^has_next}}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;&raquo;</span>
+                        </li>
+                        {{/has_next}}
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+    {{/pagination}}
+    
+    {{/user_count}}
+    
+    {{^user_count}}
+    <div class="alert alert-info">
+        <i class="fa fa-info-circle"></i>
+        {{#str}}no_users_registered, local_gestionuser{{/str}}
+    </div>
+    {{/user_count}}
+</div>
+
+<style>
+.establishment-item {
+    padding: 2px 8px;
+    margin: 1px 0;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.establishment-even {
+    background-color: #F1F8E9;
+    border-top: 2px solid rgba(255,255,255, .8);
+    border-bottom: 2px solid rgba(255,255,255, .8);
+}
+
+.establishment-odd {
+    background-color: #F1F9F6;
+    border-top: 2px solid rgba(255,255,255, .8);
+    border-bottom: 2px solid rgba(255,255,255, .8);
+}
+
+.confirm-delete {
+    cursor: pointer;
+}
+</style>
+
+<script>
+// Confirmation dialog for user deletion
+document.addEventListener('DOMContentLoaded', function() {
+    const deleteLinks = document.querySelectorAll('.confirm-delete');
+    deleteLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            const username = this.getAttribute('data-username');
+            const confirmMessage = '{{#str}}confirm_delete, local_gestionuser{{/str}}';
+            
+            if (!confirm(confirmMessage + '\n\nUser: ' + username)) {
+                e.preventDefault();
+            }
+        });
+    });
+});
+</script>
